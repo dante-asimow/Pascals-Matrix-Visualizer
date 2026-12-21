@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="styles.css">
+        <title>Pascal's Matrix Visualizer</title>
+    </head>
+    <body>
+        <div class="container">
+            <form id="parametersForm">
+                <div class="parameterGroup">
+                    <label for="size">matrix size:</label>
+                    <input type="number" name="size" id="size" min="1" max="327" value="32">
+                    
+                    <label for="modVal">modulo value:</label>
+                    <input type="number" name="modVal" id="modVal" min="1" placeholder="none" value="4">
+
+                    <label for="gridSize">grid size:</label>
+                    <input type="number" name="gridSize" id="gridSize" min="1" placeholder="none">
+
+                    <label for="showNum">show numbers:</label>
+                    <input type="checkbox" name="showNum" id="showNum" checked>
+                </div>
+
+                <div class="parameterGroup">
+                    <label for="colorSetting">color setting:</label>
+                    <fieldset>
+                        <label class="radioLabel">
+                            <input type="radio" name="colorSetting" value="gradient" data-fields="gradient" onclick="changeColorSetting('gradient')">
+                            gradient
+                        </label>
+                        <label class="radioLabel">
+                            <input type="radio" name="colorSetting" value="gradientExcluding0" data-fields="gradientExcluding0" onclick="changeColorSetting('gradientExcluding0')" checked>
+                            gradient excluding zero
+                        </label>
+                        <label class="radioLabel">
+                            <input type="radio" name="colorSetting" value="threshold" data-fields="threshold" onclick="changeColorSetting('threshold')">
+                            threshold
+                        </label>
+                    </fieldset>
+
+                    <fieldset id="gradient" hidden disabled>
+                        <label for="gradientStart">gradient start color:</label>
+                        <input type="color" name="gradientStart" id="gradientStart" value="#53ae54">
+                        <br>
+                        <label for="gradientEnd">gradient end color:</label>
+                        <input type="color" name="gradientEnd" id="gradientEnd" value="#eb783e">
+                    </fieldset>
+
+                    <fieldset id="gradientExcluding0">
+                        <label for="zeroColor">zero color:</label>
+                        <input type="color" name="zeroColor" id="zeroColor" value="#eb783e">
+                        <br>
+                        <label for="gradientEx0Start">gradient start color:</label>
+                        <input type="color" name="gradientEx0Start" id="gradientEx0Start" value="#53ae54">
+                        <br>
+                        <label for="gradientEx0End">gradient end color:</label>
+                        <input type="color" name="gradientEx0End" id="gradientEx0End" value="#fbec95">
+                    </fieldset>
+
+                    <fieldset id="threshold" hidden disabled>
+                        <label for="thresholdValue">threshold value:</label>
+                        <input type="number" name="thresholdValue" id="thresholdValue" value="1">
+                        <label for="lowColor">color below threshold:</label>
+                        <input type="color" name="lowColor" id="lowColor" value="#ffffff">
+                        <br>
+                        <label for="highColor">color above threshold:</label>
+                        <input type="color" name="highColor" id="highColor" value="#53ae54">
+                    </fieldset>
+                </div>
+
+                <div class="parameterGroup">
+                    <label for="modVal2">secondary modulo value:</label>
+                    <input type="number" name="modVal2" id="modVal2" placeholder="none">
+                </div>
+                
+                <div class="parameterGroup">
+                    <button type="button" name="download" id="download" onclick="downloadPNG()">Download PNG</button>
+                    <button type="submit" name="submit" id="submit" onclick="update()">Submit</button>
+                </div>
+            </form>
+            <canvas id="canvas1"></canvas>
+        </div>
+        <script src="script.js"></script>
+    </body>
+</html>

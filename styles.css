@@ -1,0 +1,55 @@
+#canvas1 {
+    background-color: #0a0a23;
+    margin: 0 auto 0;
+    height: 100vh;
+    width: 100vh;
+}
+
+body {
+  margin: 0;
+  background-color: #1b1b32;
+  color: #f5f6f7;
+  font-family: Tahoma;
+  font-size: 16px;
+}
+
+form {
+    margin: 2% 2% auto;
+}
+
+fieldset {
+    border: 2px solid #0a0a23;
+    border-radius: 5px;
+    margin: 2% auto;
+}
+
+button {
+    width: 45%;
+}
+
+input, textarea {
+  background-color: #0a0a23;
+  border: 1px solid #0a0a23;
+  color: #f5f6f7;
+}
+
+input[type="submit"] {
+    background-color: #3478f6;
+}
+
+.container {
+    display: flex;
+}
+
+.parameterGroup {
+    margin: auto 0 25px;
+}
+
+input[type="number"] {
+    display: block;
+    margin: 5px 0;
+}
+
+.radioLabel {
+    display: block;
+}
